@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TC Anúncios — apresentação do aplicativo</title>
+<style>
+  :root { --fundo:#f5f6f8; --cartao:#fff; --texto:#1d2330; --suave:#5b6475; --borda:#d9dde5; --destaque:#1f5fbf; --ok:#1a7f37; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.55; }
+  header { background:var(--cartao); border-bottom:1px solid var(--borda); }
+  .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
+  header .wrap { padding-top:40px; padding-bottom:32px; }
+  .rotulo { color:var(--destaque); font-weight:600; font-size:.9rem; letter-spacing:.02em; margin:0 0 8px; }
+  h1 { font-size:2rem; margin:0 0 12px; line-height:1.2; }
+  .lead { font-size:1.1rem; color:var(--suave); margin:0; max-width:680px; }
+  main .wrap { padding-top:32px; padding-bottom:48px; }
+  section { background:var(--cartao); border:1px solid var(--borda); border-radius:10px; padding:24px 28px; margin-bottom:20px; }
+  h2 { font-size:1.2rem; margin:0 0 12px; }
+  p { margin:0 0 10px; }
+  ol.fluxo { list-style:none; counter-reset:passo; padding:0; margin:8px 0 0; display:grid; gap:12px; }
+  ol.fluxo li { counter-increment:passo; display:grid; grid-template-columns:36px 1fr; gap:12px; align-items:start; }
+  ol.fluxo li::before { content:counter(passo); width:32px; height:32px; border-radius:50%; background:var(--destaque); color:#fff; display:grid; place-items:center; font-weight:600; }
+  ol.fluxo strong { display:block; }
+  ol.fluxo span { color:var(--suave); }
+  .grade { display:grid; grid-template-columns:repeat(2,1fr); gap:12px 24px; }
+  .grade div { border-left:3px solid var(--ok); padding-left:12px; }
+  .grade strong { display:block; }
+  .grade span { color:var(--suave); font-size:.95em; }
+  ul { margin:6px 0 0; padding-left:20px; }
+  li { margin:4px 0; }
+  footer { color:var(--suave); font-size:.9rem; text-align:center; padding:0 20px 40px; }
+  @media print {
+    @page { margin: 14mm; }
+    body { background:#fff; font-size:13px; line-height:1.45; }
+    h1 { font-size:1.7rem; }
+    header .wrap { padding-top:0; padding-bottom:12px; }
+    main .wrap { padding-top:12px; padding-bottom:0; }
+    section { margin-bottom:10px; padding:14px 18px; }
+    ol.fluxo { gap:8px; }
+    ol.fluxo li, .grade div, h2 { break-inside:avoid; break-after:avoid; }
+    footer { padding:8px 0 0; }
+  }
+  @media (max-width:640px) { .grade { grid-template-columns:1fr; } h1 { font-size:1.6rem; } section { padding:18px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="rotulo">Aplicativo de uso interno</p>
+    <h1>TC Anúncios</h1>
+    <p class="lead">Ferramenta da TC Comércio / Empório do Caminhão para preparar, precificar e publicar anúncios de peças e acessórios para caminhão nas contas de vendedor da própria empresa no Mercado Livre, usando o cadastro de produtos do ERP Bling.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section>
+      <h2>Para que serve</h2>
+      <p>A empresa mantém o catálogo de produtos no Bling (código, custo, estoque, peso, medidas e fotos). O TC Anúncios lê esse cadastro e ajuda a equipe a transformar cada produto em um anúncio completo e correto, com revisão humana em todas as etapas.</p>
+      <p>Ele é usado apenas pela equipe da empresa e acessa somente as contas de vendedor da própria empresa. Não é oferecido a terceiros nem acessa dados de outros vendedores ou de compradores.</p>
+    </section>
+
+    <section>
+      <h2>Como funciona</h2>
+      <ol class="fluxo">
+        <li><div><strong>Importação do catálogo (somente leitura)</strong><span>Os produtos são lidos do Bling. O aplicativo nunca altera produtos nem estoque no ERP.</span></div></li>
+        <li><div><strong>Montagem do anúncio</strong><span>Anúncio simples, kit ou variações. A quantidade é calculada a partir do estoque, e o peso e as medidas da embalagem são conferidos.</span></div></li>
+        <li><div><strong>Categoria e ficha técnica</strong><span>O Mercado Livre sugere a categoria, e a pessoa confirma. Os atributos da categoria são carregados da API e preenchidos só com dados reais do produto.</span></div></li>
+        <li><div><strong>Fotos</strong><span>As fotos do cadastro são verificadas (tamanho mínimo e formato) e convertidas para JPEG antes do envio.</span></div></li>
+        <li><div><strong>Preço</strong><span>O preço é calculado com custo, impostos, frete e a tarifa de venda informada pela API do Mercado Livre.</span></div></li>
+        <li><div><strong>Revisão e aprovação</strong><span>A pessoa revisa tudo, valida o anúncio no Mercado Livre sem publicar e só então confirma a publicação.</span></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Uso da API do Mercado Livre</h2>
+      <ul>
+        <li>Autorização OAuth 2.0 (com PKCE), feita pelo administrador de cada conta da empresa.</li>
+        <li>Consulta de dados da conta, categorias, atributos e tarifas de venda.</li>
+        <li>Envio de fotos, validação e publicação de anúncios, e descrição em texto.</li>
+        <li>Testes feitos primeiro com usuários de teste, conforme a orientação do Mercado Livre.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Segurança e controle</h2>
+      <div class="grade">
+        <div><strong>Revisão humana</strong><span>Nenhum anúncio é publicado ou alterado sem confirmação explícita.</span></div>
+        <div><strong>Tokens protegidos</strong><span>Credenciais de acesso guardadas criptografadas, nunca exibidas nem registradas em log.</span></div>
+        <div><strong>Sem duplicidade</strong><span>Cada anúncio é publicado uma única vez por conta, e envios interrompidos são retomados sem repetir.</span></div>
+        <div><strong>Histórico</strong><span>Conexões, validações e publicações ficam registradas com data e responsável.</span></div>
+        <div><strong>Volume baixo de chamadas</strong><span>Consultas sob demanda, com cache e espera progressiva em caso de limite de requisições.</span></div>
+        <div><strong>Escopo restrito</strong><span>Apenas as contas da própria empresa; sem acesso a dados de outros vendedores.</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>TC Comércio / Empório do Caminhão · TC Anúncios · aplicativo de uso interno</footer>
+</body>
+</html>

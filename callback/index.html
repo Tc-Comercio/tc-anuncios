@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>TC Anúncios — retornando ao sistema</title>
+<style>
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:#f5f6f8; color:#1d2330; display:grid; place-items:center; min-height:100vh; }
+  main { background:#fff; border:1px solid #d9dde5; border-radius:10px; padding:28px 32px; max-width:480px; margin:20px; }
+  h1 { font-size:1.2rem; margin:0 0 10px; }
+  p { margin:0 0 10px; line-height:1.5; }
+  a.botao { display:inline-block; background:#1f5fbf; color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; font-weight:600; }
+  .erro { color:#a40e26; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TC Anúncios</h1>
+  <p id="msg">Voltando para o TC Anúncios no seu computador…</p>
+  <p id="acao" hidden><a class="botao" id="link" href="#">Continuar no TC Anúncios</a></p>
+  <p id="ajuda" hidden>O TC Anúncios precisa estar aberto neste computador (endereço 127.0.0.1:8000).</p>
+</main>
+<script>
+  // Repassa o retorno da autorização do Mercado Livre para o TC Anúncios local.
+  // O destino é fixo (não aceita endereço vindo da URL) e esta página não guarda nem envia nada.
+  (function () {
+    var DESTINO = "http://127.0.0.1:8000/conexoes/mercadolivre/callback";
+    var entrada = new URLSearchParams(window.location.search);
+    var saida = new URLSearchParams();
+    ["code", "state", "error", "error_description"].forEach(function (k) {
+      var v = entrada.get(k);
+      if (v !== null && v.length <= 2048) saida.set(k, v);
+    });
+    var msg = document.getElementById("msg");
+    if (!saida.has("state") || (!saida.has("code") && !saida.has("error"))) {
+      msg.textContent = "Esta página só é usada no retorno da autorização do Mercado Livre. Inicie a conexão pela tela Conexões do TC Anúncios.";
+      msg.className = "erro";
+      return;
+    }
+    var url = DESTINO + "?" + saida.toString();
+    // Tira o código da barra de endereço e do histórico antes de sair.
+    try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+    document.getElementById("link").href = url;
+    document.getElementById("acao").hidden = false;
+    document.getElementById("ajuda").hidden = false;
+    window.location.replace(url);
+  })();
+</script>
+</body>
+</html>
